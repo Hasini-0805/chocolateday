@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy Chocolate Day 💖</title>
+<style>
+body {
+  background: linear-gradient(135deg, #f5d7c4, #fff2e6);
+  font-family: "Poppins", sans-serif;
+  text-align: center;
+  overflow-x: hidden;
+  padding: 20px;
+  color: #4b2e2e;
+}
+
+/* 🤎 Floating Hearts */
+#heart-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.heart {
+  position: absolute;
+  color: #8b4513;
+  animation: float 8s linear infinite;
+  opacity: 0.6;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh) scale(1); }
+  100% { transform: translateY(-10vh) scale(1.5); }
+}
+
+/* 💌 Sections */
+.section {
+  display: none;
+  max-width: 750px;
+  margin: auto;
+  background: rgba(255, 255, 255, 0.65);
+  padding: 22px;
+  border-radius: 25px;
+  box-shadow: 0 0 25px rgba(139,69,19,0.4);
+  border: 2px solid rgba(255,255,255,0.6);
+  animation: fadeIn 0.6s ease;
+}
+
+.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+h1, h2 {
+  color: #6b3e2e;
+  text-shadow: 0 0 10px rgba(139,69,19,0.4);
+}
+
+/* 💕 Buttons */
+button {
+  margin: 8px;
+  padding: 10px 22px;
+  border: none;
+  border-radius: 20px;
+  background: #8b4513;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.08);
+  background: #5c2c1a;
+}
+
+/* 💖 Click Hearts */
+.click-heart {
+  position: absolute;
+  font-size: 26px;
+  animation: pop 3s forwards;
+}
+
+@keyframes pop {
+  0% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(2) translateY(-120px); }
+}
+
+/* 💬 Dreamy Messages */
+.msg {
+  position: fixed;
+  bottom: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(139,69,19,0.9);
+  color: white;
+  padding: 10px 18px;
+  border-radius: 20px;
+  font-size: 16px;
+  animation: msgFade 2.5s forwards;
+}
+
+@keyframes msgFade {
+  0% { opacity: 0; transform: translateX(-50%) scale(0.8); }
+  20% { opacity: 1; transform: translateX(-50%) scale(1); }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(-50%) scale(1.2); }
+}
+</style>
+</head>
+<body>
+
+<div id="heart-bg"></div>
+
+<!-- 💝 SECTION 1 -->
+<div class="section active" id="sec1">
+  <h1>Happy Chocolate Day Babyyyy 🍫💖</h1>
+  <p>🤎🤎🤎🤎🤎</p>
+  <button onclick="nextSection()">Next 💕</button>
+</div>
+
+<!-- 💌 SECTION 2: YOUR LETTER (UNCHANGED) -->
+<div class="section" id="sec2">
+  <h2>💌 Special Letter</h2>
+  <p style="white-space: pre-line; font-size:17px;">
+
+Hey babyyyyyyyy!!!!!!!!!!😁
+
+Happy Chocolate Dayyy 💖
+So today is chocolate day and the first thing that came to my mind was you 😌
+
+Chocolates are sweet,
+but you’re honestly sweeter 🙄🍫
+And yes, that’s unfair 😤
+
+Everyone is busy posting chocolates,
+and I’m here missing you 🙄💖
+Distance is so unfair sometimes 😤
+
+If you were here right now,
+I’d look at you, call you cute,
+and then bite you… I know you’ll let me 😌😂🍫
+
+How can someone be this cute without even trying 😤💖
+It should be illegal honestly 🙄😤
+
+Don’t think I miss you too much okay 😤
+I only miss you a little…
+okay fine, a lot 🙄💖
+
+You’re basically my favorite kind of sweet 😌🍫
+And I hate that you know it 😏
+
+So yeah baby,
+Happy Chocolate Day 💖
+Stay sweet, stay mine,
+and don’t make me want to bite you again 😤
+
+— yours (from far but always yours)
+
+  </p>
+  <button onclick="prevSection()">⬅️ Previous</button>
+  <button onclick="nextSection()">Next 💖</button>
+</div>
+
+<!-- ❓ SECTION 3: QUESTIONS ONE BY ONE -->
+<div class="section" id="sec3">
+  <h2>💞 Answer Honestly 😌</h2>
+  <div id="questionBox"></div>
+  <br>
+  <button onclick="prevSection()">⬅️ Previous</button>
+</div>
+
+<!-- 💖 SECTION 4: FINAL NOTE -->
+<div class="section" id="sec4">
+  <h2>💖</h2>
+  <p style="font-size:22px; font-weight:bold;">
+    I love you always and forever 💞<br>
+    No distance can ever separate us 🤍✨
+  </p>
+</div>
+
+<script>
+let current = 1;
+
+function showSection(n) {
+  document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+  document.getElementById('sec' + n).classList.add('active');
+}
+
+function nextSection() {
+  if (current < 4) current++;
+  showSection(current);
+}
+
+function prevSection() {
+  if (current > 1) current--;
+  showSection(current);
+}
+
+/* 💞 YOUR EXACT QUESTIONS */
+const questions = [
+  {
+    q: "If I became a chocolate?",
+    options: [
+      ["Save me", "not bad"],
+      ["Eat me", "yedhava"]
+    ]
+  },
+  {
+    q: "If I ignore you?",
+    options: [
+      ["Spam me", "good girl"],
+      ["Miss me", "pichi"]
+    ]
+  },
+  {
+    q: "If I bite you?",
+    options: [
+      ["Let me", "good choice baby"],
+      ["Bite me back", "all urs baby"]
+    ]
+  },
+  {
+    q: "If I got angry for some reason?",
+    options: [
+      ["Ignore me", "ik u wont come"],
+      ["Make my anger vanish", "how baby?"]
+    ]
+  },
+  {
+    q: "You love me?",
+    options: [
+      ["Yes!", "ik!!!!"],
+      ["Ofc yes!", "ik baby!!!!!"]
+    ]
+  }
+];
+
+let qIndex = 0;
+const box = document.getElementById("questionBox");
+
+function showQuestion() {
+  if (qIndex >= questions.length) {
+    current = 4;
+    showSection(current);
+    return;
+  }
+
+  const q = questions[qIndex];
+  let html = `<p style="font-size:18px;">${q.q}</p>`;
+  
+  q.options.forEach(opt => {
+    html += `<button onclick="answer('${opt[0]}','${opt[1]}')">${opt[0]}</button>`;
+  });
+
+  html += `<br><br><button onclick="nextQuestion()">Next ➡️</button>`;
+  box.innerHTML = html;
+}
+
+function answer(option, reply) {
+  alert(option + " = " + reply);
+}
+
+function nextQuestion() {
+  qIndex++;
+  showQuestion();
+}
+
+showQuestion();
+
+/* 🤎 Random floating hearts */
+function createHearts() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "🤎";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (Math.random() * 22 + 12) + "px";
+  heart.style.animationDuration = (Math.random() * 5 + 5) + "s";
+  document.getElementById("heart-bg").appendChild(heart);
+  setTimeout(() => heart.remove(), 9000);
+}
+setInterval(createHearts, 300);
+
+/* 💖 Click dreamy hearts + messages */
+const dreamyMessages = [
+  "You touched my heart 🥺🤎",
+  "Stoppp, you’re too cute 😳🤎",
+  "No distance can separate us 🤍✨",
+  "You’re mine 😌💞",
+  "I love you forever 💕",
+  "Someone is in loveeee 😏🤎",
+  "My heart belongs to you 💘"
+];
+
+document.addEventListener("click", function(e) {
+  const h = document.createElement("div");
+  h.className = "click-heart";
+  h.innerHTML = "🤎";
+  h.style.left = e.clientX + "px";
+  h.style.top = e.clientY + "px";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 3000);
+
+  const msg = document.createElement("div");
+  msg.className = "msg";
+  msg.innerText = dreamyMessages[Math.floor(Math.random() * dreamyMessages.length)];
+  document.body.appendChild(msg);
+  setTimeout(() => msg.remove(), 2500);
+});
+</script>
+
+</body>
+</html>
